@@ -1,0 +1,113 @@
+import streamlit as st
+from streamlit_echarts import st_echarts
+from PIL import Image
+import matplotlib.pyplot as plt
+
+#st.set_page_config(page_title="Epidemiologia", page_icon=":bar_chart:", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="Epidemiologia", page_icon=":bar_chart:", layout="wide")
+
+
+# Comentamos la función de autenticación
+# def creds_entered():
+#     if st.session_state["user"].strip() == "Vigilancia" and st.session_state["passwd"].strip() == "confitadas":
+#         st.session_state["authenticated"] = True
+#     else:
+#         st.session_state["authenticated"] = False
+#         st.error("Usuario o Passwaord invalido :skull_and_crossbones: :construction: :rotating_light:")
+
+# Comentamos la función de autenticación
+# def authenticate_user():
+#     if "authenticated" not in st.session_state:
+#         st.text_input(label="Username:", value="", key="user", on_change=creds_entered)
+#         st.text_input(label="Password:", value="", key="passwd", type="password", on_change=creds_entered)
+#         return False
+#     else:
+#         if st.session_state["authenticated"]:
+#             return True
+#         else:
+#             st.text_input(label="Username:", value="", key="user", on_change=creds_entered)
+#             st.text_input(label="Password:", value="", key="passwd", type="password", on_change=creds_entered)
+#             return False
+
+# Establecemos la sesión como True para evitar la autenticación
+st.session_state["authenticated"] = True
+
+# Comentamos la autenticación
+# if authenticate_user():
+# Título centrado en Markdown con estilo verde
+st.markdown(
+    f'<h1 style="text-align: center; color: lightgreen;">Consultas Área Vigilancia 📧</h1>',
+    unsafe_allow_html=True,
+)
+
+options = {
+    "tooltip": {
+        "trigger": "axis",
+        "axisPointer": {"type": "cross", "label": {"backgroundColor": "#6a7985", "textStyle": {"color": "lightgreen"}}},
+    },
+    "legend": {"data": ["Snvscursos", "Privadas", "Areavigilanciamsal", "Nuevosnvs2", "Whatsapp"], "textStyle": {"color": "lightgreen"}},
+
+    "toolbox": {"feature": {"saveAsImage": {}}},
+    "xAxis": [
+        {
+            "type": "category",
+            "boundaryGap": False,
+            "data": ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"],
+            "axisLabel": {"textStyle": {"color": "lightgreen"}},  # Estilo del texto del eje x
+        }
+    ],
+    "yAxis": [{"type": "value", "axisLabel": {"textStyle": {"color": "lightgreen"}}}],  # Estilo del texto del eje y
+    "series": [
+        {
+                "name": "Snvscursos",
+                "type": "line",
+                "stack": "Total",
+                "areaStyle": {},
+                "emphasis": {"focus": "series"},
+                "data": [210, 200, 180, 150, 120, 100, 90],
+            },
+            {
+                "name": "Areavigilanciamsal",
+                "type": "line",
+                "stack": "Total",
+                "areaStyle": {},
+                "emphasis": {"focus": "series"},
+                "data": [310, 300, 280, 250, 220, 200, 190],
+            },
+            {
+                "name": "Nuevosnvs2",
+                "type": "line",
+                "stack": "Total",
+                "areaStyle": {},
+                "emphasis": {"focus": "series"},
+                "data": [410, 400, 380, 350, 320, 300, 290],
+            },
+            {
+                "name": "Privadas",
+                "type": "line",
+                "stack": "Total",
+                "areaStyle": {},
+                "emphasis": {"focus": "series"},
+                "data": [320, 310, 290, 260, 230, 210, 200],
+            },
+            {
+                "name": "Whatsapp",
+                "type": "line",
+                "stack": "Total",
+                "label": {"show": True, "position": "top"},
+                "areaStyle": {},
+                "emphasis": {"focus": "series"},
+                "data": [1320, 1300, 1280, 1250, 1220, 1200, 1190],
+            },
+    ],
+}
+
+# Agregar el gráfico
+st_echarts(options=options, height="400px", key="grafico")
+# ...
+
+# Espacio en blanco para separar el gráfico del texto
+st.write("")
+
+# Agregar texto debajo del gráfico con formato HTML y centrado
+# st.markdown("<h3 style='text-align: center;'>Como es un demo con una base muy acotada, se recomienda usar el evento <ins>Bronquilitis sin especificar</ins> ya que es el que más casos tiene en esta base.</h3>", unsafe_allow_html=True)
